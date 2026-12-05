@@ -1,0 +1,10 @@
+{
+  "name": "Savor by Sree stamp card",
+  "short_name": "Savor Stamps",
+  "start_url": "/stamps/",
+  "scope": "/stamps/",
+  "display": "standalone",
+  "background_color": "#fbf6ef",
+  "theme_color": "#ff9900",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }]
+}
