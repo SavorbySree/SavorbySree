@@ -146,7 +146,20 @@ label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bott
         '<p class="hint">The number you gave us when you joined.</p>' +
         (st.err ? '<p class="msg err" role="alert">' + st.err + '</p>' : '') +
         '<button class="btn" type="submit"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? 'Finding your card…' : 'Show my card') + '</button>' +
-      '</form>' + howView();
+      '</form><button class="btn ghost" type="button" data-act="join">New here? Get your free card</button>' + howView();
+  }
+  function joinView() {
+    return '<h1>Get your free stamp card</h1>' +
+      '<p class="lead">Collect <b>5 stamps</b> and your next treat is <b>on us</b>: anything up to €5 at our truck, or €5 off a website order.</p>' +
+      '<form class="panel" id="fJoin" novalidate>' +
+        '<label for="jn">First name</label>' +
+        '<input class="inp" id="jn" autocomplete="given-name" autocapitalize="words" maxlength="40" placeholder="e.g. Aoife" value="' + esc(st.jname || '') + '">' +
+        '<label for="jp" style="margin-top:14px">Mobile number</label>' +
+        '<input class="inp" id="jp" type="tel" inputmode="tel" autocomplete="tel" placeholder="087 123 4567" value="' + esc(st.phone) + '">' +
+        '<p class="hint">This is how we find your card. We keep only your first name and number, for your stamp card. We won’t send you marketing.</p>' +
+        (st.err ? '<p class="msg err" role="alert">' + st.err + '</p>' : '') +
+        '<button class="btn orange" type="submit"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? 'Making your card…' : 'Get my card') + '</button>' +
+      '</form><button class="btn link" type="button" data-act="other">Already have a card? Find it</button>';
   }
   function pinView() {
     return '<h1>Enter your PIN</h1><p class="lead">This card is protected with the 4-digit PIN you chose.</p>' +
@@ -159,8 +172,8 @@ label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bott
   }
   function notFoundView() {
     return '<h1>No card yet</h1><p class="lead">We couldn’t find a stamp card for <b>' + esc(st.phone) + '</b>.</p>' +
-      '<div class="panel"><p style="font-size:15px;line-height:1.5">Ask for a stamp card next time you visit our food truck, or mention it when you order. It’s free, and it only takes your name and number.</p>' +
-      '<a class="btn orange" href="https://wa.me/353899669496?text=' + encodeURIComponent('Hi! I’d like a Savor by Sree stamp card please.') + '" target="_blank" rel="noopener">Ask on WhatsApp</a>' +
+      '<div class="panel"><p style="font-size:15px;line-height:1.5">It’s free and takes a few seconds: just your first name and this number.</p>' +
+      '<button class="btn orange" type="button" data-act="join">Get my card now</button>' +
       '<button class="btn ghost" type="button" data-act="other">Try another number</button></div>';
   }
   function cardView() {
@@ -211,9 +224,9 @@ label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bott
     return 'Bookmark this page, or open it on your phone and add it to your home screen.';
   }
   function draw() {
-    var v = st.step === 'card' ? cardView() : st.step === 'pin' ? pinView() : st.step === 'none' ? notFoundView() : st.step === 'loading' ? '<p class="lead">Opening your card…</p>' : phoneView();
+    var v = st.step === 'card' ? cardView() : st.step === 'pin' ? pinView() : st.step === 'none' ? notFoundView() : st.step === 'loading' ? '<p class="lead">Opening your card…</p>' : st.step === 'join' ? joinView() : phoneView();
     main.innerHTML = v;
-    var f = main.querySelector('#ph,#pn,#np'); if (f && st.step !== 'card' && !('ontouchstart' in window && st.step === 'phone' && !st.err)) try { f.focus({ preventScroll: true }); } catch (e) {}
+    var f = main.querySelector('#ph,#pn,#np,#jn'); if (f && st.step !== 'card' && !('ontouchstart' in window && (st.step === 'phone' || st.step === 'join') && !st.err)) try { f.focus({ preventScroll: true }); } catch (e) {}
     if (st.step === 'card' && st.pinForm) { var np = main.querySelector('#np'); if (np) np.focus(); }
   }
 
@@ -249,6 +262,21 @@ label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bott
       st.phone = v;
       if (d.length < 9) { st.err = 'Please enter your full mobile number.'; draw(); return; }
       lookup();
+    } else if (id === 'fJoin') {
+      var jn = (document.getElementById('jn').value || '').trim(), jp = (document.getElementById('jp').value || '').trim();
+      st.jname = jn; st.phone = jp;
+      if (!jn) { st.err = 'Please add your first name.'; draw(); return; }
+      if (jp.replace(/\D/g, '').length < 9) { st.err = 'Please enter your full mobile number.'; draw(); return; }
+      st.busy = true; st.err = ''; draw();
+      rpc('loyalty_join', { p_name: jn, p_phone: jp }).then(function (r) {
+        st.busy = false;
+        if (!r || !r.ok) {
+          st.err = r && r.why === 'phone' ? 'That doesn’t look like a mobile number. Please check it.' : r && r.why === 'name' ? 'Please use just your first name.' : r && r.why === 'busy' ? 'Lots of people are joining right now. Please try again in a few minutes.' : 'Sorry, that didn’t work. Please try again.';
+          draw(); return;
+        }
+        st.note = r.existing ? 'Good news: you already have a card with this number.' : 'Welcome, ' + r.name + '! Your card is ready. Show the QR code at our truck to get your first stamp.';
+        showCard(r);
+      }, fail);
     } else if (id === 'fPin') {
       var p = document.getElementById('pn').value;
       if (!/^\d{4}$/.test(p)) { st.err = 'Your PIN is 4 numbers.'; draw(); return; }
@@ -267,6 +295,7 @@ label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bott
     var b = e.target.closest('[data-act]'); if (!b) return;
     var a = b.getAttribute('data-act');
     if (a === 'other' || a === 'forget') { keep(null); setHash(''); st = { phone: '', token: '', card: null, step: 'phone', busy: false, note: '', err: '' }; draw(); }
+    else if (a === 'join') { st.step = 'join'; st.err = ''; st.note = ''; setHash('join'); draw(); }
     else if (a === 'pinForm') { st.pinForm = true; st.err = ''; draw(); }
     else if (a === 'howSave') { st.showSave = !st.showSave; draw(); }
     else if (a === 'install' && installEvt) { installEvt.prompt(); installEvt.userChoice.then(function () { installEvt = null; draw(); }); }
@@ -282,9 +311,9 @@ label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bott
     if (/^p=\d{9,15}$/.test(h)) { st.phone = h.slice(2); return lookup(); }
     if (saved.token) return byToken(saved.token);
     if (saved.phone) { st.phone = saved.phone; return lookup(); }
-    st.step = 'phone'; draw();
+    st.step = h === 'join' ? 'join' : 'phone'; draw();
   }
-  window.addEventListener('hashchange', function () { if (location.hash.length > 3) start(); });
+  window.addEventListener('hashchange', function () { if (location.hash.length > 3 && location.hash !== '#join') start(); });
   if (window.SBS_PREVIEW && window.SBS_PREVIEW_NOTE) { var pv = document.getElementById('pvBar'); pv.innerHTML = window.SBS_PREVIEW_NOTE; pv.hidden = false; }
   start();
 })();
