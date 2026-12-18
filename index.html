@@ -21,7 +21,36 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<style>@font-face{font-family:Montserrat;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:900;font-display:swap;src:url(fonts/montserrat-latin-900-normal.woff2) format("woff2")}</style>
+<style>@font-face{font-family:Montserrat;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/montserrat-latin-500-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/montserrat-latin-700-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2")}@font-face{font-family:Montserrat;font-style:normal;font-weight:900;font-display:swap;src:url(fonts/montserrat-latin-900-normal.woff2) format("woff2")}
+/* ---------- Midnight Drop: New Year's Eve limited batch (shows until 31 Dec 2026) ---------- */
+.md{position:relative;background:#1c0d00;color:#fff3de;overflow:hidden}
+.md::before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 18%,#ffd37a 50%,transparent 51%),radial-gradient(2px 2px at 78% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 64% 38%,#ffb938 50%,transparent 51%),radial-gradient(2px 2px at 30% 72%,#ffd37a 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 66%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 8%,#ffb938 50%,transparent 51%),radial-gradient(60% 50% at 85% 0%,rgba(255,153,0,.22),transparent 70%);pointer-events:none}
+.md .sec-head p{color:rgba(255,243,222,.8)}
+.md .sec-head .eyebrow{color:#ffb938}
+.md-flags{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 22px}
+.md-flags span{font-size:.82rem;font-weight:700;border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.md-flags span.hot{background:#ff9900;color:#2a1400;box-shadow:none}
+.md-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.mdc{border-radius:26px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.mdc.pair{background:#ff9900;color:#2a1400;box-shadow:none}
+.mdc img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block}
+.mdc .bt{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#ffb938}
+.mdc.pair .bt{color:#4a2600}
+.mdc h3{font-size:1.45rem;line-height:1.15;margin:0}
+.mdc p{margin:0;font-size:.92rem;line-height:1.5;opacity:.85}
+.mdc .tag{align-self:flex-start;font-size:.74rem;font-weight:800;border-radius:999px;padding:4px 10px;background:rgba(255,185,56,.18);color:#ffd37a}
+.mdc.pair .tag{background:rgba(42,20,0,.12);color:#2a1400}
+.md-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.md-opts button{flex:1 1 120px;min-height:48px;border-radius:14px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:.9rem;line-height:1.2;padding:8px 10px;background:#fff3de;color:#2a1400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.md-opts button b{font-size:1.05rem}
+.md-opts button.on{background:#6d3b00;color:#fff}
+.mdc.pair .md-opts button{background:#2a1400;color:#fff3de}
+.mdc.pair .md-opts button.on{background:#fff;color:#2a1400}
+.md-sel{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700}
+.md-sel select{min-height:44px;border-radius:12px;border:0;padding:0 10px;font:inherit;font-weight:600;background:rgba(42,20,0,.1);color:#2a1400}
+.md-note{position:relative;margin-top:18px;font-size:.88rem;line-height:1.55;color:rgba(255,243,222,.78)}
+.md-note b{color:#ffd37a}
+</style>
 <style>
 /* Layout: the Savor by Sree site theme (deep brown hero, orange pattern bands, cream sections, Montserrat).
    A pinned "film" opens from the brand video circle into full-screen Taste of Dublin shots, then returns to the brand. */
@@ -697,6 +726,15 @@ s.was{opacity:.6;font-weight:600;margin-right:4px}
   <a class="roll-more" href="#gallery">See the gallery →</a>
 </section>
 
+<section class="sec md" data-page="home" id="midnight" aria-label="Midnight Drop: New Year's Eve limited batch">
+  <div class="wrap" style="position:relative">
+    <div class="sec-head"><div><span class="eyebrow">New Year’s Eve · limited batch</span><h2><span class="ln-r"><span>Midnight Drop</span></span></h2></div><p>Two party desserts for New Year’s Eve, made in one small batch. Once they’re gone, they’re gone.</p></div>
+    <div class="md-flags"><span class="hot" id="mdEarly">Early bird: €5 off if you order before Thu 24 Dec</span><span>Free sparkler candle with every order</span><span>Preorder by Mon 28 Dec</span><span>Collect or delivery: Wed 30 or Thu 31 Dec</span></div>
+    <div class="md-grid" id="mdGrid"></div>
+    <p class="md-note">Pick your dessert, then choose <b>30 or 31 December</b> when you send your order. <span id="mdEarlyNote">Your early bird €5 off is taken off when we confirm your order on WhatsApp.</span> The Baileys Basque contains alcohol.</p>
+  </div>
+</section>
+
 <section class="sec explore" data-page="home" id="explore">
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">Explore</span><h2><span class="ln-r"><span>Something sweet</span></span><span class="ln-r"><span>for every occasion</span></span></h2></div><p>Order for yourself, gift a hamper, or come and find us at a market this weekend.</p></div>
@@ -1061,7 +1099,7 @@ function renderCart(){var n=count();$('#cnt1').textContent=n;$('#cartTop').hidde
   $('#dlist').innerHTML=keys.length?keys.map(function(k){var m=meta[k];return '<li><div><b>'+esc(m.name)+'</b><small>'+esc(m.sub)+'</small></div><b class="lp">'+(m.price?eur(m.price*basket[k])+(m.from?'+':''):'Quote')+'</b><div class="qty"><button type="button" data-k="'+esc(k)+'" data-d="-1" aria-label="Fewer">−</button><span>'+basket[k]+'</span><button type="button" data-k="'+esc(k)+'" data-d="1" aria-label="More">+</button></div></li>'}).join(''):'<li style="background:none;color:var(--muted);font-weight:600">Nothing here yet. Add a few treats from the menu.</li>';
   var tt=eur(total())+(keys.some(function(k){return meta[k].from})?'+':'');$('#dtot').textContent=tt;$('#obarTot').textContent=tt;
   var L=['Hi Savor by Sree, I\'d like to order:'];keys.forEach(function(k){L.push('• '+basket[k]+' × '+meta[k].name+' ('+meta[k].sub+')')});L.push('Estimated total: '+tt);
-  syncAdds();if(window.__renderSum)window.__renderSum()}
+  syncAdds();if(window.__renderSum)window.__renderSum();if(window.__mdRender)window.__mdRender()}
 $('#dlist').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.getAttribute('data-k');basket[k]+=+b.getAttribute('data-d');if(basket[k]<=0){delete basket[k];delete meta[k]}renderCart()});
 function bump(){if(hasG&&!RM){gsap.fromTo(['#obarBtn','#cartTop'],{scale:1.06},{scale:1,duration:.5,ease:'elastic.out(1,.4)'});gsap.fromTo('#chip',{y:0},{y:-24,duration:.25,yoyo:true,repeat:1,ease:'power2.out'})}}
 function addItem(k,m){if(basket[k]){delete basket[k];delete meta[k]}else{basket[k]=1;meta[k]=m;bump()}renderCart()}
@@ -1260,6 +1298,49 @@ if(hasG&&!RM){
   gsap.from('.date',{y:24,stagger:.08,duration:.6,ease:'power3.out',scrollTrigger:{trigger:'#dates',start:'top 90%'}});
 }
 renderCart();renderSum();
+/* ---------- Midnight Drop (New Year's Eve). Shows until 31 Dec 2026; early bird until 23 Dec. ---------- */
+(function(){
+  var now=new Date(),today=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+  var sec=document.getElementById('midnight');if(!sec)return;if(today>'2026-12-31'){sec.hidden=true;return}
+  var early=today<='2026-12-23',closed=today>'2026-12-28';
+  if(!early){document.getElementById('mdEarly').hidden=true;document.getElementById('mdEarlyNote').hidden=true}
+  var BASQ=['Baileys (contains alcohol)','Vanilla & Brown Butter (alcohol-free)'];
+  var MD=[
+    {id:'md-rasmalai',bt:'Sharing tray',name:'Rasmalai Tres Leches',img:'img/c-tres.webp',alt:'Rasmalai tres leches',desc:'Milky cardamom and saffron sponge, soaked and topped with cream, rose and pistachio. Our best seller.',
+     opts:[{l:'Sharing tray',d:'serves 4',p:25},{l:'Celebration tray',d:'serves 8',p:40}]},
+    {id:'md-baileys',bt:'Whole cake',name:'Baileys Burnt Basque',tag:'Contains alcohol',desc:'Creamy, caramelised Basque cheesecake made with Irish Baileys.',
+     opts:[{l:'6 inch',d:'serves 8–10',p:38},{l:'8 inch',d:'serves 10–15',p:52}]},
+    {id:'md-vanilla',bt:'Whole cake',name:'Vanilla & Brown Butter Basque',tag:'Alcohol-free',desc:'The same creamy burnt Basque, with vanilla and nutty brown butter. Great for families.',
+     opts:[{l:'6 inch',d:'serves 8–10',p:38},{l:'8 inch',d:'serves 10–15',p:52}]},
+    {id:'md-pair',bt:'Pair deal',name:'Midnight Pair',pair:true,tag:'Save up to €7',desc:'A Rasmalai tray and a whole Basque together.',
+     opts:[{l:'Sharing tray + 6 inch',d:'save €5',p:58},{l:'Celebration tray + 8 inch',d:'save €7',p:85}]}
+  ];
+  var grid=document.getElementById('mdGrid'),pick={};
+  function card(m){
+    return '<article class="mdc'+(m.pair?' pair':'')+'">'+(m.img?'<img src="'+m.img+'" alt="'+esc(m.alt)+'" loading="lazy">':'')+
+      '<span class="bt">'+esc(m.bt)+'</span><h3>'+esc(m.name)+'</h3>'+(m.tag?'<span class="tag">'+esc(m.tag)+'</span>':'')+'<p>'+esc(m.desc)+'</p>'+
+      (m.pair?'<label class="md-sel">Which Basque?<select data-md-basq="'+m.id+'">'+BASQ.map(function(b,i){return '<option value="'+i+'">'+esc(b)+'</option>'}).join('')+'</select></label>':'')+
+      '<div class="md-opts">'+m.opts.map(function(o,i){var k=mdKey(m,i);return '<button type="button" data-md="'+m.id+'" data-i="'+i+'" class="'+(basket[k]?'on':'')+'"'+(closed?' disabled':'')+' aria-pressed="'+(basket[k]?'true':'false')+'">'+esc(o.l)+'<b>'+(basket[k]?'Added · ':'')+eur(o.p)+'</b><small>'+esc(o.d)+'</small></button>'}).join('')+'</div></article>';
+  }
+  function mdKey(m,i){return m.id+'|'+i+(m.pair?'|'+(pick[m.id]||0):'')}
+  function draw(){grid.innerHTML=MD.map(card).join('');MD.forEach(function(m){var s=grid.querySelector('[data-md-basq="'+m.id+'"]');if(s)s.value=pick[m.id]||0})}
+  grid.addEventListener('change',function(e){var s=e.target.closest('[data-md-basq]');if(!s)return;pick[s.getAttribute('data-md-basq')]=+s.value;draw()});
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-md]');if(!b||closed)return;
+    var m=MD.filter(function(x){return x.id===b.getAttribute('data-md')})[0],i=+b.getAttribute('data-i'),o=m.opts[i],k=mdKey(m,i);
+    if(basket[k]){delete basket[k];delete meta[k]}
+    else{
+      var basq=m.pair?BASQ[pick[m.id]||0].replace(/ \(.*\)$/,'')+' Basque':'';
+      var name=m.pair?'Midnight Pair: '+(i?'Celebration':'Sharing')+' Rasmalai tray + '+(i?'8':'6')+' inch '+basq:m.name;
+      var sub='Midnight Drop · '+(m.pair?o.d:o.l+' ('+o.d+')')+(early?' · early bird €5 off on confirmation':'')+' · '+eur(o.p);
+      basket[k]=1;meta[k]={id:null,opt:'Midnight Drop · '+(m.pair?o.l:o.l),name:name,sub:sub,price:o.p};bump()
+    }
+    renderCart();
+  });
+  if(closed){var n=sec.querySelector('.md-note');n.innerHTML='<b>Preorders have closed.</b> Thank you! Message us on WhatsApp in case any are left.'}
+  draw();
+  window.__mdRender=draw;
+})();
 window.addEventListener('load',function(){if(hasG)ScrollTrigger.refresh()});if(hasG)setTimeout(function(){ScrollTrigger.refresh()},300);
 }
 </script>
